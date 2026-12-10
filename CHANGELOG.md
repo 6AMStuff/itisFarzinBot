@@ -1,3 +1,36 @@
+## v0.24.0 (2026-12-10)
+
+### BREAKING CHANGE
+
+- this project now targets bot accounts only. The is_bot flag and __bot_only__ plugin metadata are removed.
+
+### Features
+
+- **core**: add admins
+
+### Bug Fixes
+
+- **dispatcher**: dispatch handlers concurrently
+
+### Code Refactoring
+
+- prepare for pyrefly 1.5
+- drop user-account support
+- **dispatcher**: delegate to kurigram's dispatcher
+- **settings**: stop defaulting plugins_repo to the official repo
+
+### Build System
+
+- **deps**: bump filelock (#66)
+- **deps**: bump astral-sh/setup-uv (#63)
+- **deps**: bump the uv-dependencies group across 1 directory with 7 updates (#67)
+- **deps**: bump the uv-dependencies group with 4 updates (#62)
+- drop obsolete `full` extra from install steps
+- **deps**: mark kuricrypt as required
+- **deps**: bump docker/login-action (#59)
+- **deps**: Bump python (#61)
+- **deps**: replace tgcrypto with kuricrypt
+
 ## v0.23.4 (2026-11-19)
 
 ### Bug Fixes
