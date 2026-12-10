@@ -79,6 +79,9 @@ project-includes = ["itisfarzinbot"]
 preset = "all"
 strict-callable-subtyping = true
 
+[tool.pyrefly.errors]
+partially-unknown-type = false
+
 [tool.commitizen]
 name = "cz_customize"
 tag_format = "v$version"

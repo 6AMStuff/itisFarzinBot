@@ -38,9 +38,7 @@ async def plugins_status(client: Bot, update: Message | CallbackQuery) -> None:
         keyboard
         if len(keyboard) > 0
         else [
-            [
-                InlineKeyboardButton("No plugins found.", callback_data="noop")
-            ]
+            [InlineKeyboardButton("No plugins found.", callback_data="noop")]
         ]
     )
 

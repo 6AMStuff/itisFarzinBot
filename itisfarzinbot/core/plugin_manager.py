@@ -30,7 +30,7 @@ class PluginManager(Client):
     plugins_path: str = ""
     builtin_plugins: str = ""
 
-    def _post_init(self) -> None:
+    def post_init(self) -> None:
         if self.plugins is None:
             return
 
@@ -107,7 +107,8 @@ class PluginManager(Client):
     def module_handlers(
         self, module: object, group_offset: int
     ) -> Iterator[tuple[Handler[Callable[..., object]], int]]:
-        for _, obj in inspect.getmembers(module):
+        members: list[tuple[str, object]] = inspect.getmembers(module)
+        for _, obj in members:
             handlers: (
                 list[tuple[Handler[Callable[..., object]], int]] | None
             ) = getattr(obj, "handlers", None)
@@ -272,13 +273,15 @@ class PluginManager(Client):
                 continue
 
             module = importlib.import_module(module_name)
-            on_data_change = getattr(module, "on_data_change", None)
+            on_data_change: Callable[[], object] | None = getattr(
+                module, "on_data_change", None
+            )
             if on_data_change is not None:
                 try:
                     if inspect.iscoroutinefunction(on_data_change):
                         await on_data_change()
                     else:
-                        on_data_change()
+                        _ = on_data_change()
                 except Exception as e:
                     logging.error(
                         "Error executing 'on_data_change' in"

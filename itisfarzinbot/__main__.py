@@ -60,7 +60,7 @@ def install_requirements(plugins_folder: str) -> None:
         except subprocess.CalledProcessError as e:
             logging.error(
                 "Failed to install dependencies for"
-                + f" {dependency_file.parent.name}: {e.stderr.strip()}"
+                + f" {dependency_file.parent.name}: {e.stderr.strip()}"  # type: ignore[explicit-any-use]
             )
 
 
@@ -87,7 +87,7 @@ def setup_plugins() -> None:
             logging.info(f"Cloned {repo_name}.")
 
         _ = repo.remote().fetch()
-        repo.git.pull()
+        repo.git.pull()  # type: ignore[explicit-any-use]
         logging.info(f"Updated {repo_name}.")
     else:
         _ = Repo.clone_from(plugins_repo, repo_path)
